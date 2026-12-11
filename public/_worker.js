@@ -1,26 +1,27 @@
 const PIN_SALT = "pda-sintang-2026";
 const ALLOWED_FONTS = new Set(["Great Vibes", "Dancing Script", "Alex Brush", "Sacramento"]);
 const ALLOWED_MODES = new Set(["calligraphy", "drawn", "uploaded"]);
-const ALLOWED_STAMPS = new Set(["round", "oval", "modern"]);
+const ALLOWED_STAMPS = new Set(["official", "round", "oval", "modern"]);
 const CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+const GITHUB_IMG_BASE = "https://raw.githubusercontent.com/wildamari23-png/praktek-dokter-andar/main/public/img/";
 
 const DEFAULT_PROFILE = {
   id: 1,
-  doctor_name: "dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes",
+  doctor_name: "dr. Andar Jimmy Pintabar, M.A.P",
   practice_title: "Praktek Dokter Umum",
   location_name: "Apotek Agung",
   location_address: "Jl. Lintas Melawi, Sintang, Kalimantan Barat",
-  sip_number: "",
+  sip_number: "503/130/SIPD/DPMPTSP/2022",
   str_number: "",
   phone: "",
   practice_hours: "Senin – Sabtu • Sesuai Jadwal Praktek",
-  signature_mode: "calligraphy",
+  signature_mode: "uploaded",
   signature_font: "Great Vibes",
   signature_color: "#0f2d52",
   signature_text: "dr. Andar Jimmy Pintabar",
-  signature_image: "",
-  stamp_style: "round",
-  stamp_color: "#1d4ed8",
+  signature_image: "/img/ttd-andar.png",
+  stamp_style: "official",
+  stamp_color: "#4c1d95",
   stamp_top_text: "PRAKTEK DOKTER UMUM",
   stamp_bottom_text: "APOTEK AGUNG • JL. LINTAS MELAWI, SINTANG",
   updated_at: "2026-12-11T00:00:00.000Z"
@@ -315,6 +316,8 @@ export default {
           if (typeof body.signature_image === "string") {
             if (body.signature_image === "") {
               signatureImage = "";
+            } else if (body.signature_image.startsWith("/img/") && /^\/img\/[A-Za-z0-9._-]+\.(png|webp|svg)$/.test(body.signature_image)) {
+              signatureImage = body.signature_image;
             } else if (
               body.signature_image.startsWith("data:image/png;base64,") ||
               body.signature_image.startsWith("data:image/webp;base64,") ||
@@ -556,6 +559,26 @@ export default {
         }
 
         return jsonResponse({ ok: false, error: "Endpoint tidak ditemukan." }, 404);
+      }
+
+      // --- Static Image Assets (/img/ttd-andar.png, /img/cap-andar.png) ---
+      const imgMatch = pathname.match(/^\/img\/(ttd-andar\.png|cap-andar\.png)$/);
+      if (imgMatch && method === "GET") {
+        const assetResp = await env.ASSETS.fetch(request);
+        if (assetResp.ok) return assetResp;
+        const upstream = await fetch(GITHUB_IMG_BASE + imgMatch[1], {
+          cf: { cacheTtl: 86400, cacheEverything: true }
+        });
+        if (upstream.ok) {
+          return new Response(upstream.body, {
+            status: 200,
+            headers: {
+              "Content-Type": "image/png",
+              "Cache-Control": "public, max-age=86400"
+            }
+          });
+        }
+        return new Response("Image not found", { status: 404 });
       }
 
       // --- Public Verification / QR Scan Pages ---

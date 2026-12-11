@@ -1,6 +1,6 @@
 /**
  * Praktek Dokter Andar — Main Dashboard & QR Code Generator Application
- * dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes — Apotek Agung, Jl. Lintas Melawi, Sintang
+ * dr. Andar Jimmy Pintabar, M.A.P — Apotek Agung, Jl. Lintas Melawi, Sintang
  */
 (function () {
   const { esc, renderCombinedSignatureBlock, formatDateID } = window.PraktekAndarStamp;
@@ -9,21 +9,21 @@
 
   const state = {
     profile: {
-      doctor_name: "dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes",
+      doctor_name: "dr. Andar Jimmy Pintabar, M.A.P",
       practice_title: "Praktek Dokter Umum",
       location_name: "Apotek Agung",
       location_address: "Jl. Lintas Melawi, Sintang, Kalimantan Barat",
-      sip_number: "",
+      sip_number: "503/130/SIPD/DPMPTSP/2022",
       str_number: "",
       phone: "",
       practice_hours: "Senin – Sabtu • Sesuai Jadwal Praktek",
-      signature_mode: "calligraphy",
+      signature_mode: "uploaded",
       signature_font: "Great Vibes",
       signature_color: "#0f2d52",
       signature_text: "dr. Andar Jimmy Pintabar",
-      signature_image: "",
-      stamp_style: "round",
-      stamp_color: "#1d4ed8",
+      signature_image: "/img/ttd-andar.png",
+      stamp_style: "official",
+      stamp_color: "#4c1d95",
       stamp_top_text: "PRAKTEK DOKTER UMUM",
       stamp_bottom_text: "APOTEK AGUNG • JL. LINTAS MELAWI, SINTANG"
     },
@@ -217,12 +217,18 @@
       wrapCanvasText(ctx, prof.doctor_name, tx, 145, 585, 38);
 
       ctx.fillStyle = "#0f766e";
-      ctx.font = "700 20px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText(prof.practice_title || "Praktek Dokter Umum", tx, 215);
+      ctx.font = "700 19px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(
+        prof.sip_number
+          ? `SIP. NO. ${prof.sip_number}`
+          : prof.practice_title || "Praktek Dokter Umum",
+        tx,
+        205
+      );
 
       ctx.fillStyle = "#475569";
       ctx.font = "600 18px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText(`${prof.location_name || "Apotek Agung"}, ${prof.location_address || "Jl. Lintas Melawi, Sintang"}`, tx, 250);
+      ctx.fillText(`${prof.location_name || "Apotek Agung"}, ${prof.location_address || "Jl. Lintas Melawi, Sintang"}`, tx, 244);
 
       // Divider
       ctx.strokeStyle = "#e2e8f0";
@@ -545,7 +551,7 @@
 
     document.getElementById("sigText").value = prof.signature_text || "dr. Andar Jimmy Pintabar";
     document.getElementById("sigFont").value = prof.signature_font || "Great Vibes";
-    document.getElementById("stampStyle").value = prof.stamp_style || "round";
+    document.getElementById("stampStyle").value = prof.stamp_style || "official";
     document.getElementById("stampTopText").value = prof.stamp_top_text || "PRAKTEK DOKTER UMUM";
     document.getElementById("stampBottomText").value =
       prof.stamp_bottom_text || "APOTEK AGUNG • JL. LINTAS MELAWI, SINTANG";
@@ -589,7 +595,7 @@
     state.draftProfile.stamp_bottom_text =
       document.getElementById("stampBottomText").value.trim() || "APOTEK AGUNG • JL. LINTAS MELAWI, SINTANG";
     state.draftProfile.doctor_name =
-      document.getElementById("profDoctorName").value.trim() || "dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes";
+      document.getElementById("profDoctorName").value.trim() || "dr. Andar Jimmy Pintabar, M.A.P";
     state.draftProfile.location_name = document.getElementById("profLocationName").value.trim() || "Apotek Agung";
     state.draftProfile.location_address =
       document.getElementById("profLocationAddress").value.trim() || "Jl. Lintas Melawi, Sintang, Kalimantan Barat";

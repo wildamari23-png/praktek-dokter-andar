@@ -2,7 +2,8 @@
 
 Aplikasi web modern & profesional untuk membuat dan memverifikasi **QR Code Tanda Tangan Digital & Cap Resmi** bagi:
 
-- **Dokter:** dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes
+- **Dokter:** dr. Andar Jimmy Pintabar, M.A.P
+- **SIP:** 503/130/SIPD/DPMPTSP/2022
 - **Lokasi Praktek:** Apotek Agung, Jl. Lintas Melawi, Sintang, Kalimantan Barat
 - **Tautan Resmi:** [https://praktek-dokter-andar.pages.dev](https://praktek-dokter-andar.pages.dev)
 - **Tautan Tanda Tangan Langsung (`/ttd`):** [https://praktek-dokter-andar.pages.dev/ttd](https://praktek-dokter-andar.pages.dev/ttd)

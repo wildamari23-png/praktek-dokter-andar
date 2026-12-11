@@ -16,7 +16,7 @@
   }
 
   function splitDoctorName(fullName) {
-    const clean = String(fullName || "dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes").trim();
+    const clean = String(fullName || "dr. Andar Jimmy Pintabar, M.A.P").trim();
     const commaIdx = clean.indexOf(",");
     if (commaIdx > 0) {
       return {
@@ -29,8 +29,8 @@
 
   function renderStampSVG(profile, options = {}) {
     const uid = `pdaStamp_${++svgCounter}`;
-    const style = profile?.stamp_style || "round";
-    const color = profile?.stamp_color || "#1d4ed8";
+    const style = profile?.stamp_style || "official";
+    const color = profile?.stamp_color || "#4c1d95";
     const topText = (profile?.stamp_top_text || "PRAKTEK DOKTER UMUM").toUpperCase();
     const bottomText = (
       profile?.stamp_bottom_text || "APOTEK AGUNG • JL. LINTAS MELAWI, SINTANG"
@@ -157,16 +157,38 @@
   }
 
   function renderCombinedSignatureBlock(profile, options = {}) {
-    const size = options.stampSize || 175;
-    const stampSvg = renderStampSVG(profile, { size });
+    const style = profile?.stamp_style || "official";
     const sigHtml = renderSignatureVisualHTML(profile, options);
-    const fullName = profile?.doctor_name || "dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes";
+    const fullName = profile?.doctor_name || "dr. Andar Jimmy Pintabar, M.A.P";
     const practiceTitle = profile?.practice_title || "Praktek Dokter Umum";
-    const locationLine = [profile?.location_name || "Apotek Agung", profile?.location_address || "Jl. Lintas Melawi, Sintang"]
+    const locationLine = [profile?.location_name || "Apotek Agung", profile?.location_address || "Jl. Lintas Melawi, Sintang, Kalimantan Barat"]
       .filter(Boolean)
       .join(", ");
     const sip = (profile?.sip_number || "").trim();
     const str = (profile?.str_number || "").trim();
+
+    if (style === "official") {
+      return `
+        <div class="sig-official-stage ${options.compact ? "sig-official-stage--compact" : ""}">
+          <div class="sig-official-sheet">
+            <div class="sig-official-sig-wrap">${sigHtml}</div>
+            <div class="sig-official-stamp-wrap">
+              <img src="/img/cap-andar.png" alt="Cap Resmi ${esc(fullName)}${sip ? ` — SIP. NO. ${esc(sip)}` : ""}" class="sig-official-stamp-img" />
+            </div>
+          </div>
+          <div class="sig-official-meta">
+            <div class="sig-doctor-role">${esc(practiceTitle)}</div>
+            ${str ? `<div class="sig-license-row"><span>STR: ${esc(str)}</span></div>` : ""}
+            <div class="sig-location-line">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>${esc(locationLine)}</span>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    const size = options.stampSize || 175;
+    const stampSvg = renderStampSVG(profile, { size });
 
     return `
       <div class="sig-stamp-stage ${options.compact ? "sig-stamp-stage--compact" : ""}">

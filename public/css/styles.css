@@ -727,6 +727,97 @@ textarea {
   flex-shrink: 0;
 }
 
+/* ---------- Official Real Signature + Horizontal Stamp Layout ---------- */
+.sig-official-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 14px 12px 10px;
+}
+
+.sig-official-sheet {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 18px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 118, 110, 0.14);
+  box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.14);
+}
+
+.sig-official-sig-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: -10px;
+  width: 100%;
+}
+
+.sig-official-sig-wrap .sig-img-wrap {
+  max-width: 245px;
+  max-height: 128px;
+}
+
+.sig-official-sig-wrap .sig-img {
+  max-height: 126px;
+  width: auto;
+  filter: drop-shadow(0 1px 1px rgba(29, 78, 216, 0.12));
+}
+
+.sig-official-stamp-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 345px;
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.sig-official-stamp-img {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.95;
+}
+
+.sig-official-meta {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.sig-official-stage--compact .sig-official-sheet {
+  padding: 12px 14px 10px;
+  max-width: 330px;
+}
+
+.sig-official-stage--compact .sig-official-sig-wrap {
+  margin-bottom: -8px;
+}
+
+.sig-official-stage--compact .sig-official-sig-wrap .sig-img {
+  max-height: 92px;
+}
+
+.sig-official-stage--compact .sig-official-stamp-img {
+  max-width: 275px;
+}
+
 /* ---------- Signature Pad Canvas ---------- */
 .sig-pad-box {
   border: 2px dashed var(--border-strong);

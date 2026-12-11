@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Praktek Dokter Andar — Generator QR Tanda Tangan Digital</title>
-  <meta name="description" content="Aplikasi resmi pembuat QR Code Tanda Tangan Digital & Cap dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes — Apotek Agung, Jl. Lintas Melawi, Sintang." />
+  <meta name="description" content="Aplikasi resmi pembuat QR Code Tanda Tangan Digital & Cap dr. Andar Jimmy Pintabar, M.A.P — Apotek Agung, Jl. Lintas Melawi, Sintang." />
   <meta name="theme-color" content="#0f766e" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="manifest" href="/manifest.json" />
@@ -30,7 +30,7 @@
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
               Sistem Tanda Tangan Digital Resmi
             </div>
-            <h1 class="brand-title" id="heroDoctorName">dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes</h1>
+            <h1 class="brand-title" id="heroDoctorName">dr. Andar Jimmy Pintabar, M.A.P</h1>
             <p class="brand-subtitle">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               <span id="heroLocation">Apotek Agung, Jl. Lintas Melawi, Sintang, Kalimantan Barat</span>
@@ -138,7 +138,7 @@
             <div style="background:var(--primary-soft); border:1px solid #99f6e4; border-radius:16px; padding:18px; margin-bottom:16px;">
               <div style="font-weight:800; color:var(--primary-dark); margin-bottom:6px;">QR Code Tanda Tangan Permanen (Siap Pakai)</div>
               <p style="margin:0; font-size:0.87rem; color:#115e59;">
-                QR ini mengarah langsung ke halaman resmi <strong>/ttd</strong> yang menampilkan <strong>Tanda Tangan Digital, Cap Resmi Praktek, dan Nama dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes</strong> (Apotek Agung, Jl. Lintas Melawi, Sintang). Cocok untuk ditempel permanen di kop surat, resep, atau dokumen umum.
+                QR ini mengarah langsung ke halaman resmi <strong>/ttd</strong> yang menampilkan <strong>Tanda Tangan Digital, Cap Resmi Praktek, dan Nama dr. Andar Jimmy Pintabar, M.A.P</strong> (Apotek Agung, Jl. Lintas Melawi, Sintang). Cocok untuk ditempel permanen di kop surat, resep, atau dokumen umum.
               </p>
             </div>
             <div id="quickMiniPreview" style="border:1px solid var(--border); border-radius:16px; padding:12px; background:#fff;"></div>
@@ -282,6 +282,7 @@
               <div class="field">
                 <label for="stampStyle">Model Cap / Stempel Resmi</label>
                 <select id="stampStyle" class="select">
+                  <option value="official">Cap Asli dr. Andar (Resmi)</option>
                   <option value="round">Bulat Klasik Dokter</option>
                   <option value="oval">Oval Klinik Profesional</option>
                   <option value="modern">Persegi Panjang Modern</option>
@@ -314,7 +315,7 @@
             <!-- Doctor Profile Details -->
             <div class="field">
               <label for="profDoctorName">Nama Lengkap &amp; Gelar Dokter</label>
-              <input id="profDoctorName" type="text" class="input" value="dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes" />
+              <input id="profDoctorName" type="text" class="input" value="dr. Andar Jimmy Pintabar, M.A.P" />
             </div>
 
             <div class="form-row-2">
@@ -331,7 +332,7 @@
             <div class="form-row-2">
               <div class="field">
                 <label for="profSip">Nomor SIP (Opsional)</label>
-                <input id="profSip" type="text" class="input" placeholder="Isi jika ingin tampil di cap &amp; verifikasi" />
+                <input id="profSip" type="text" class="input" value="503/130/SIPD/DPMPTSP/2022" placeholder="Isi jika ingin tampil di cap &amp; verifikasi" />
               </div>
               <div class="field">
                 <label for="profStr">Nomor STR (Opsional)</label>
