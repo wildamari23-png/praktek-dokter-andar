@@ -565,7 +565,10 @@ export default {
       const imgMatch = pathname.match(/^\/img\/(ttd-andar\.png|cap-andar\.png)$/);
       if (imgMatch && method === "GET") {
         const assetResp = await env.ASSETS.fetch(request);
-        if (assetResp.ok) return assetResp;
+        const assetType = (assetResp.headers.get("content-type") || "").toLowerCase();
+        if (assetResp.ok && assetType.startsWith("image/")) {
+          return assetResp;
+        }
         const upstream = await fetch(GITHUB_IMG_BASE + imgMatch[1], {
           cf: { cacheTtl: 86400, cacheEverything: true }
         });

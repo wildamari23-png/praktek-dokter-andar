@@ -1,6 +1,6 @@
 /**
  * Shared Official Stamp & Digital Signature Visual Renderer
- * Praktek Dokter Umum — dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes
+ * Praktek Dokter Umum — dr. Andar Jimmy Pintabar, M.A.P
  * Apotek Agung, Jl. Lintas Melawi, Sintang
  */
 (function (global) {
