@@ -1,0 +1,16 @@
+{
+  "name": "Praktek Dokter Andar — Tanda Tangan Digital",
+  "short_name": "Praktek dr. Andar",
+  "description": "Sistem QR Code Tanda Tangan Digital & Cap Resmi dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes — Apotek Agung, Jl. Lintas Melawi, Sintang",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

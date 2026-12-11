@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>__OG_TITLE__</title>
+  <meta name="description" content="__OG_DESCRIPTION__" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="__OG_TITLE__" />
+  <meta property="og:description" content="__OG_DESCRIPTION__" />
+  <meta property="og:url" content="__OG_URL__" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main class="verify-wrapper">
+    <div class="verify-shell">
+      <article class="verify-card" id="verifyCard">
+        <div class="verify-banner verify-banner--valid" id="verifyBanner">
+          <div class="verify-shield" id="verifyShield">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <div class="verify-banner-kicker" id="bannerKicker">TERVERIFIKASI ELEKTRONIK</div>
+            <h1 class="verify-banner-title" id="bannerTitle">Tanda Tangan Digital Resmi &amp; Sah</h1>
+          </div>
+        </div>
+
+        <div class="verify-certificate-body" id="verifyBody">
+          <div class="certificate-watermark" aria-hidden="true">
+            PRAKTEK DOKTER ANDAR<br />APOTEK AGUNG • SINTANG<br />TERVERIFIKASI DIGITAL
+          </div>
+
+          <div class="clinic-header-strip">
+            <span class="clinic-tag">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span id="clinicHeaderTag">Praktek Dokter Umum • Apotek Agung Sintang</span>
+            </span>
+          </div>
+
+          <!-- Centerpiece: Digital Signature + Official Stamp + Doctor Name -->
+          <section id="signatureMount" aria-label="Tanda Tangan dan Cap Digital"></section>
+
+          <!-- Document / Verification Metadata -->
+          <section class="meta-card" id="metaCard"></section>
+
+          <!-- Action Buttons -->
+          <div class="verify-actions no-print" id="verifyActions">
+            <a id="mapsBtn" class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Apotek+Agung+Jl.+Lintas+Melawi+Sintang">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Lokasi Apotek Agung
+            </a>
+            <button type="button" class="btn btn-primary" id="printBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              Cetak / Simpan PDF
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <footer class="verify-footer no-print">
+        <div>Sistem Verifikasi Tanda Tangan Digital • <strong>Praktek Dokter Andar</strong></div>
+        <div style="margin-top:4px;">
+          <a href="/">Buka Portal Generator QR Dokter →</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>/*__INITIAL_DATA_SCRIPT__*/</script>
+  <script src="/js/stamp.js"></script>
+  <script>
+    (function () {
+      const { esc, renderCombinedSignatureBlock, formatDateID, formatDateTimeWIB } = window.PraktekAndarStamp;
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      async function loadData() {
+        if (window.__INITIAL_DATA__) return window.__INITIAL_DATA__;
+        // Fallback if verify.html opened directly without Worker injection
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get("code") || params.get("id");
+        if (code) {
+          const r = await fetch(`/api/signatures/${encodeURIComponent(code)}?scan=1`);
+          if (r.ok) {
+            const j = await r.json();
+            return { mode: "document", code, notFound: false, verifiedAt: new Date().toISOString(), profile: j.profile, document: j.signature };
+          }
+          const pr = await fetch("/api/profile").then((x) => x.json()).catch(() => ({}));
+          return { mode: "document", code, notFound: true, verifiedAt: new Date().toISOString(), profile: pr.profile || {}, document: null };
+        }
+        const pr = await fetch("/api/profile").then((x) => x.json()).catch(() => ({}));
+        return { mode: "profile", code: null, notFound: false, verifiedAt: new Date().toISOString(), profile: pr.profile || {}, document: null };
+      }
+
+      function render(data) {
+        const profile = data.profile || {};
+        const doc = data.document || null;
+        const banner = document.getElementById("verifyBanner");
+        const shield = document.getElementById("verifyShield");
+        const kicker = document.getElementById("bannerKicker");
+        const title = document.getElementById("bannerTitle");
+        const clinicHeaderTag = document.getElementById("clinicHeaderTag");
+        const signatureMount = document.getElementById("signatureMount");
+        const metaCard = document.getElementById("metaCard");
+        const mapsBtn = document.getElementById("mapsBtn");
+
+        const locQuery = encodeURIComponent(`${profile.location_name || "Apotek Agung"} ${profile.location_address || "Jl. Lintas Melawi, Sintang"}`);
+        mapsBtn.href = `https://www.google.com/maps/search/?api=1&query=${locQuery}`;
+        clinicHeaderTag.textContent = `${profile.practice_title || "Praktek Dokter Umum"} • ${profile.location_name || "Apotek Agung"}`;
+
+        if (data.notFound) {
+          banner.className = "verify-banner verify-banner--notfound";
+          shield.innerHTML = `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+          kicker.textContent = "VERIFIKASI GAGAL";
+          title.textContent = "Kode Dokumen Tidak Terdaftar";
+          signatureMount.innerHTML = `
+            <div style="text-align:center; padding: 28px 12px;">
+              <p style="font-size:1rem; font-weight:700; color:#0f172a; margin:0 0 8px;">Kode <code style="background:#f1f5f9;padding:2px 8px;border-radius:6px;">${esc(data.code)}</code> tidak ditemukan dalam sistem.</p>
+              <p style="font-size:0.88rem; color:#64748b; margin:0;">Pastikan QR Code berasal dari dokumen resmi yang diterbitkan oleh ${esc(profile.doctor_name || "dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes")} di ${esc(profile.location_name || "Apotek Agung")}, ${esc(profile.location_address || "Jl. Lintas Melawi, Sintang")}.</p>
+            </div>`;
+          metaCard.innerHTML = `
+            <div class="meta-grid">
+              <div><div class="meta-label">Status</div><div class="meta-value" style="color:#dc2626;">Tidak Terdaftar</div></div>
+              <div><div class="meta-label">Waktu Pengecekan</div><div class="meta-value">${esc(formatDateTimeWIB(data.verifiedAt))}</div></div>
+            </div>`;
+          return;
+        }
+
+        const isRevoked = doc && doc.status === "revoked";
+        if (isRevoked) {
+          banner.className = "verify-banner verify-banner--revoked";
+          shield.innerHTML = `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`;
+          kicker.textContent = "PERINGATAN KEABSAHAN";
+          title.textContent = "Tanda Tangan Dokumen Ini Telah Dicabut";
+        } else {
+          banner.className = "verify-banner verify-banner--valid";
+          kicker.textContent = "TERVERIFIKASI ASLI • PRAKTEK DOKTER ANDAR";
+          title.textContent = doc ? "Tanda Tangan Digital & Cap Sah" : "Tanda Tangan & Cap Resmi Dokter";
+        }
+
+        // Render the combined Signature + Official Stamp + Doctor Name
+        signatureMount.innerHTML = renderCombinedSignatureBlock(profile, { stampSize: 184 });
+
+        if (isRevoked) {
+          signatureMount.style.opacity = "0.45";
+          signatureMount.style.filter = "grayscale(0.8)";
+        }
+
+        if (doc) {
+          const shortHash = (doc.verification_hash || "").slice(0, 24).toUpperCase();
+          metaCard.innerHTML = `
+            <div class="meta-grid">
+              <div>
+                <div class="meta-label">Jenis Dokumen</div>
+                <div class="meta-value">${esc(doc.doc_type)}</div>
+              </div>
+              <div>
+                <div class="meta-label">Status Keabsahan</div>
+                <div class="meta-value">
+                  <span class="status-badge ${isRevoked ? "status-revoked" : "status-active"}">
+                    ${isRevoked ? "✕ Dicabut / Tidak Berlaku" : "✓ Sah &amp; Terverifikasi"}
+                  </span>
+                </div>
+              </div>
+              ${doc.doc_number ? `<div><div class="meta-label">Nomor Surat / Dokumen</div><div class="meta-value">${esc(doc.doc_number)}</div></div>` : ""}
+              ${doc.patient_name ? `<div><div class="meta-label">Nama Pasien / Penerima</div><div class="meta-value">${esc(doc.patient_name)}</div></div>` : ""}
+              <div>
+                <div class="meta-label">Tanggal Terbit</div>
+                <div class="meta-value">${esc(formatDateID(doc.issue_date))}</div>
+              </div>
+              <div>
+                <div class="meta-label">Kode Verifikasi</div>
+                <div class="meta-value" style="display:flex;align-items:center;gap:6px;">
+                  <span>${esc(doc.id)}</span>
+                  <button type="button" class="btn btn-secondary btn-sm no-print" id="copyCodeBtn" style="padding:3px 8px;font-size:0.72rem;">Salin</button>
+                </div>
+              </div>
+              ${doc.notes ? `<div class="meta-item-full"><div class="meta-label">Keterangan / Keperluan</div><div class="meta-value" style="font-weight:500;">${esc(doc.notes)}</div></div>` : ""}
+              <div class="meta-item-full" style="border-top:1px solid #e2e8f0; padding-top:10px; margin-top:2px;">
+                <div class="meta-label">Sidik Jari Digital (SHA-256) • Diverifikasi ${esc(formatDateTimeWIB(data.verifiedAt))}</div>
+                <div class="hash-chip">${esc(shortHash)}…</div>
+              </div>
+            </div>`;
+
+          const copyBtn = document.getElementById("copyCodeBtn");
+          if (copyBtn) {
+            copyBtn.addEventListener("click", async () => {
+              try {
+                await navigator.clipboard.writeText(doc.id);
+                showToast("Kode verifikasi berhasil disalin!");
+              } catch {
+                showToast(doc.id);
+              }
+            });
+          }
+        } else {
+          // General / Quick Signature QR (/ttd)
+          metaCard.innerHTML = `
+            <div class="meta-grid">
+              <div class="meta-item-full">
+                <div class="meta-label">Pernyataan Keabsahan Digital</div>
+                <div class="meta-value" style="font-weight:500; font-size:0.87rem; color:#334155;">
+                  Tanda tangan dan cap elektronik di atas adalah identitas digital resmi milik <strong>${esc(profile.doctor_name)}</strong> yang berpraktek di <strong>${esc(profile.location_name)}, ${esc(profile.location_address)}</strong>.
+                </div>
+              </div>
+              ${profile.practice_hours ? `<div><div class="meta-label">Jadwal Praktek</div><div class="meta-value">${esc(profile.practice_hours)}</div></div>` : ""}
+              ${profile.phone ? `<div><div class="meta-label">Kontak Praktek</div><div class="meta-value">${esc(profile.phone)}</div></div>` : ""}
+              <div class="meta-item-full">
+                <div class="meta-label">Waktu Verifikasi Real-Time</div>
+                <div class="meta-value" style="color:#0f766e;">${esc(formatDateTimeWIB(data.verifiedAt))}</div>
+              </div>
+            </div>`;
+        }
+      }
+
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+      loadData().then(render).catch(() => {
+        showToast("Gagal memuat data verifikasi.");
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praktek Dokter Andar — Generator QR Tanda Tangan Digital</title>
+  <meta name="description" content="Aplikasi resmi pembuat QR Code Tanda Tangan Digital & Cap dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes — Apotek Agung, Jl. Lintas Melawi, Sintang." />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="page-bg">
+  <!-- Top Hero Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand-group">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M12 8v6M9 11h6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-pill">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+              Sistem Tanda Tangan Digital Resmi
+            </div>
+            <h1 class="brand-title" id="heroDoctorName">dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes</h1>
+            <p class="brand-subtitle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="heroLocation">Apotek Agung, Jl. Lintas Melawi, Sintang, Kalimantan Barat</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="/ttd" target="_blank" rel="noopener" class="btn-glass btn-glass-solid">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Lihat Tampilan Scan QR
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="container">
+    <!-- Tabs Navigation -->
+    <nav class="tabs-bar" role="tablist" aria-label="Menu Utama">
+      <button type="button" class="tab-btn active" data-tab="generator" role="tab" aria-selected="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg>
+        Buat QR Tanda Tangan
+      </button>
+      <button type="button" class="tab-btn" data-tab="studio" role="tab" aria-selected="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+        Atur Tanda Tangan &amp; Cap
+      </button>
+      <button type="button" class="tab-btn" data-tab="history" role="tab" aria-selected="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Riwayat Dokumen
+        <span class="tab-badge" id="historyCountBadge">0</span>
+      </button>
+    </nav>
+
+    <!-- ===================== TAB 1: QR GENERATOR ===================== -->
+    <section class="tab-panel active" id="tab-generator">
+      <div class="grid-2">
+        <!-- Left: Generator Form -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Generate QR Code Tanda Tangan</h2>
+              <p class="card-desc">Buat QR Code yang langsung menampilkan tanda tangan, cap resmi, dan nama dr. Andar saat dipindai.</p>
+            </div>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Mode QR">
+            <button type="button" class="seg-btn active" id="modeDocBtn" data-qr-mode="document">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              QR Dokumen Spesifik
+            </button>
+            <button type="button" class="seg-btn" id="modeQuickBtn" data-qr-mode="quick">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              QR TTD Cepat (Umum)
+            </button>
+          </div>
+
+          <!-- Document-specific Form -->
+          <form id="docForm" class="form-grid">
+            <div class="field">
+              <label for="docType">Jenis Surat / Dokumen Medis</label>
+              <select id="docType" class="select">
+                <option value="Surat Keterangan Sehat">Surat Keterangan Sehat</option>
+                <option value="Surat Keterangan Sakit">Surat Keterangan Sakit</option>
+                <option value="Resep Dokter">Resep Dokter</option>
+                <option value="Surat Rujukan Medis">Surat Rujukan Medis</option>
+                <option value="Surat Keterangan Bebas Narkoba">Surat Keterangan Bebas Narkoba</option>
+                <option value="Resume / Rekam Medis">Resume / Rekam Medis</option>
+                <option value="Surat Keterangan Dokter">Surat Keterangan Dokter</option>
+                <option value="Dokumen Resmi Praktek">Dokumen Resmi Praktek</option>
+              </select>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="docNumber">Nomor Surat (Opsional)</label>
+                <input id="docNumber" type="text" class="input" placeholder="Contoh: 012/PDA/XII/2026" />
+              </div>
+              <div class="field">
+                <label for="issueDate">Tanggal Terbit</label>
+                <input id="issueDate" type="date" class="input" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="patientName">Nama Pasien / Penerima (Opsional)</label>
+              <input id="patientName" type="text" class="input" placeholder="Contoh: Tn. Budi Santoso" />
+            </div>
+
+            <div class="field">
+              <label for="docNotes">Keperluan / Catatan Singkat (Opsional)</label>
+              <textarea id="docNotes" class="textarea" placeholder="Contoh: Untuk keperluan melamar pekerjaan / istirahat sakit 2 hari"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="generateBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+              Generate &amp; Simpan QR Tanda Tangan
+            </button>
+          </form>
+
+          <!-- Quick TTD Mode Info -->
+          <div id="quickModeInfo" style="display:none;">
+            <div style="background:var(--primary-soft); border:1px solid #99f6e4; border-radius:16px; padding:18px; margin-bottom:16px;">
+              <div style="font-weight:800; color:var(--primary-dark); margin-bottom:6px;">QR Code Tanda Tangan Permanen (Siap Pakai)</div>
+              <p style="margin:0; font-size:0.87rem; color:#115e59;">
+                QR ini mengarah langsung ke halaman resmi <strong>/ttd</strong> yang menampilkan <strong>Tanda Tangan Digital, Cap Resmi Praktek, dan Nama dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes</strong> (Apotek Agung, Jl. Lintas Melawi, Sintang). Cocok untuk ditempel permanen di kop surat, resep, atau dokumen umum.
+              </p>
+            </div>
+            <div id="quickMiniPreview" style="border:1px solid var(--border); border-radius:16px; padding:12px; background:#fff;"></div>
+          </div>
+        </div>
+
+        <!-- Right: Live QR Preview & Download -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="qrPanelTitle">Preview QR Tanda Tangan</h2>
+              <p class="card-desc" id="qrPanelDesc">Pilih desain bingkai QR lalu unduh dalam resolusi tinggi siap cetak.</p>
+            </div>
+            <span class="status-badge status-active" id="qrStatusPill">Siap Scan</span>
+          </div>
+
+          <div class="qr-stage">
+            <div class="qr-style-pills" role="group" aria-label="Gaya Tampilan QR">
+              <button type="button" class="pill-choice active" data-qr-frame="framed">Bingkai Profesional</button>
+              <button type="button" class="pill-choice" data-qr-frame="clean">QR Polos HD</button>
+              <button type="button" class="pill-choice" data-qr-frame="card">Kartu TTD + QR</button>
+            </div>
+
+            <div class="qr-canvas-frame">
+              <canvas id="qrOutputCanvas" width="760" height="900"></canvas>
+            </div>
+
+            <div class="link-box">
+              <code id="qrTargetUrl">https://praktek-dokter-andar.pages.dev/ttd</code>
+              <button type="button" class="btn btn-secondary btn-sm" id="copyUrlBtn">Salin</button>
+            </div>
+
+            <div class="action-grid">
+              <button type="button" class="btn btn-primary" id="downloadPngBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Unduh PNG HD
+              </button>
+              <button type="button" class="btn btn-outline" id="downloadSvgBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                Unduh SVG Vektor
+              </button>
+              <a id="openScanPreviewBtn" href="/ttd" target="_blank" rel="noopener" class="btn btn-secondary" style="grid-column: 1 / -1;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                Uji Buka Tampilan Hasil Scan QR
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: SIGNATURE & STAMP STUDIO ===================== -->
+    <section class="tab-panel" id="tab-studio">
+      <div class="grid-2">
+        <!-- Left: Customization Controls -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Pengaturan Tanda Tangan, Cap &amp; Profil</h2>
+              <p class="card-desc">Perubahan disimpan ke cloud Cloudflare sehingga langsung tampil di semua hasil scan QR.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <!-- Signature Mode Selector -->
+            <div class="field">
+              <label>Mode Tanda Tangan Digital</label>
+              <div class="segmented" style="grid-template-columns: repeat(3, 1fr); margin-bottom:0;">
+                <button type="button" class="seg-btn active" data-sig-mode="calligraphy">Kaligrafi</button>
+                <button type="button" class="seg-btn" data-sig-mode="drawn">Gambar Asli</button>
+                <button type="button" class="seg-btn" data-sig-mode="uploaded">Upload PNG</button>
+              </div>
+            </div>
+
+            <!-- Mode A: Calligraphy -->
+            <div id="sigModeCalligraphy" class="form-grid">
+              <div class="field">
+                <label for="sigText">Teks Tanda Tangan Kaligrafi</label>
+                <input id="sigText" type="text" class="input" value="dr. Andar Jimmy Pintabar" />
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="sigFont">Gaya Tulisan</label>
+                  <select id="sigFont" class="select">
+                    <option value="Great Vibes">Great Vibes (Elegan)</option>
+                    <option value="Dancing Script">Dancing Script (Modern)</option>
+                    <option value="Alex Brush">Alex Brush (Klasik)</option>
+                    <option value="Sacramento">Sacramento (Minimalis)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Warna Tinta TTD</label>
+                  <div class="color-swatches" id="sigColorSwatches">
+                    <button type="button" class="swatch active" data-sig-color="#0f2d52" style="background:#0f2d52;" title="Biru Tinta Resmi"></button>
+                    <button type="button" class="swatch" data-sig-color="#0f172a" style="background:#0f172a;" title="Hitam Pekat"></button>
+                    <button type="button" class="swatch" data-sig-color="#1e3a8a" style="background:#1e3a8a;" title="Biru Royal"></button>
+                    <button type="button" class="swatch" data-sig-color="#065f46" style="background:#065f46;" title="Hijau Medis"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode B: Draw Signature Pad -->
+            <div id="sigModeDrawn" style="display:none;">
+              <div class="field">
+                <label>Gambar Tanda Tangan Asli (Mouse / Jari HP / Stylus)</label>
+                <div class="sig-pad-box">
+                  <canvas id="sigPadCanvas" class="sig-pad-canvas" width="600" height="220"></canvas>
+                </div>
+                <div class="sig-pad-toolbar">
+                  <div class="color-swatches" id="padColorSwatches">
+                    <button type="button" class="swatch active" data-pad-color="#0f2d52" style="background:#0f2d52;"></button>
+                    <button type="button" class="swatch" data-pad-color="#0f172a" style="background:#0f172a;"></button>
+                    <button type="button" class="swatch" data-pad-color="#1d4ed8" style="background:#1d4ed8;"></button>
+                  </div>
+                  <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="padUndoBtn">Undo</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="padClearBtn">Hapus Kanvas</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode C: Upload Image -->
+            <div id="sigModeUploaded" style="display:none;">
+              <div class="field">
+                <label for="sigFileInput">Unggah Foto / PNG Tanda Tangan</label>
+                <input id="sigFileInput" type="file" accept="image/png,image/jpeg,image/webp" class="input" />
+                <span class="hint">Tip: Foto tanda tangan di kertas putih polos akan otomatis dibersihkan latar putihnya menjadi transparan!</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; margin-top:8px;">
+                <input type="checkbox" id="removeWhiteBgCheck" checked />
+                <label for="removeWhiteBgCheck" style="margin:0; font-size:0.84rem; font-weight:600; color:var(--text-secondary);">Otomatis hapus background kertas putih (transparan)</label>
+              </div>
+            </div>
+
+            <hr style="border:none; border-top:1px solid var(--border); margin:4px 0;" />
+
+            <!-- Stamp Settings -->
+            <div class="form-row-2">
+              <div class="field">
+                <label for="stampStyle">Model Cap / Stempel Resmi</label>
+                <select id="stampStyle" class="select">
+                  <option value="round">Bulat Klasik Dokter</option>
+                  <option value="oval">Oval Klinik Profesional</option>
+                  <option value="modern">Persegi Panjang Modern</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Warna Tinta Cap</label>
+                <div class="color-swatches" id="stampColorSwatches">
+                  <button type="button" class="swatch active" data-stamp-color="#1d4ed8" style="background:#1d4ed8;" title="Biru Stempel"></button>
+                  <button type="button" class="swatch" data-stamp-color="#5b21b6" style="background:#5b21b6;" title="Ungu Stempel"></button>
+                  <button type="button" class="swatch" data-stamp-color="#0f766e" style="background:#0f766e;" title="Hijau Medis"></button>
+                  <button type="button" class="swatch" data-stamp-color="#b91c1c" style="background:#b91c1c;" title="Merah Resmi"></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="stampTopText">Teks Atas Cap</label>
+                <input id="stampTopText" type="text" class="input" value="PRAKTEK DOKTER UMUM" />
+              </div>
+              <div class="field">
+                <label for="stampBottomText">Teks Bawah Cap</label>
+                <input id="stampBottomText" type="text" class="input" value="APOTEK AGUNG • JL. LINTAS MELAWI, SINTANG" />
+              </div>
+            </div>
+
+            <hr style="border:none; border-top:1px solid var(--border); margin:4px 0;" />
+
+            <!-- Doctor Profile Details -->
+            <div class="field">
+              <label for="profDoctorName">Nama Lengkap &amp; Gelar Dokter</label>
+              <input id="profDoctorName" type="text" class="input" value="dr. Andar Jimmy Pintabar, M.A.P., M.H.Kes" />
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="profLocationName">Nama Tempat Praktek</label>
+                <input id="profLocationName" type="text" class="input" value="Apotek Agung" />
+              </div>
+              <div class="field">
+                <label for="profLocationAddress">Alamat Praktek</label>
+                <input id="profLocationAddress" type="text" class="input" value="Jl. Lintas Melawi, Sintang, Kalimantan Barat" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="profSip">Nomor SIP (Opsional)</label>
+                <input id="profSip" type="text" class="input" placeholder="Isi jika ingin tampil di cap &amp; verifikasi" />
+              </div>
+              <div class="field">
+                <label for="profStr">Nomor STR (Opsional)</label>
+                <input id="profStr" type="text" class="input" placeholder="Opsional" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="profHours">Jadwal Praktek (Opsional)</label>
+                <input id="profHours" type="text" class="input" value="Senin – Sabtu • Sesuai Jadwal Praktek" />
+              </div>
+              <div class="field">
+                <label for="profPhone">Kontak / WhatsApp (Opsional)</label>
+                <input id="profPhone" type="text" class="input" placeholder="Contoh: 0812-xxxx-xxxx" />
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+              <button type="button" class="btn btn-primary" style="flex:1;" id="saveProfileBtn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Simpan Pengaturan ke Cloud
+              </button>
+              <button type="button" class="btn btn-secondary" id="changePinBtn">Ubah PIN Dokter</button>
+            </div>
+            <p class="hint" style="margin:0;">PIN keamanan awal: <strong>123456</strong> (dapat diubah kapan saja melalui tombol Ubah PIN Dokter).</p>
+          </div>
+        </div>
+
+        <!-- Right: Live Certificate Preview -->
+        <div class="card" style="position:sticky; top:20px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Live Preview Hasil Scan QR</h2>
+              <p class="card-desc">Tampilan persis seperti yang dilihat pasien/instansi saat memindai QR Code.</p>
+            </div>
+          </div>
+
+          <div class="verify-card" style="box-shadow:var(--shadow-md);">
+            <div class="verify-banner verify-banner--valid" style="padding:16px 18px;">
+              <div class="verify-shield" style="width:42px;height:42px;border-radius:12px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <div>
+                <div class="verify-banner-kicker">TERVERIFIKASI ASLI</div>
+                <div style="font-size:1rem; font-weight:800;">Tanda Tangan Digital &amp; Cap Sah</div>
+              </div>
+            </div>
+            <div class="verify-certificate-body" style="padding:18px;">
+              <div id="studioLivePreview"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: DOCUMENT HISTORY ===================== -->
+    <section class="tab-panel" id="tab-history">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total QR Diterbitkan</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Dokumen Aktif (Sah)</div>
+          <div class="stat-value" id="statActive" style="color:var(--success);">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Pemindaian (Scan)</div>
+          <div class="stat-value" id="statScans" style="color:var(--primary);">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" style="flex-wrap:wrap;">
+          <div>
+            <h2 class="card-title">Riwayat Dokumen Tanda Tangan Digital</h2>
+            <p class="card-desc">Cari, tampilkan kembali QR Code, atau cabut keabsahan dokumen jika diperlukan.</p>
+          </div>
+          <div style="display:flex; gap:8px; width:min(340px, 100%);">
+            <input id="historySearch" type="search" class="input" placeholder="Cari kode, nama pasien, no surat..." />
+            <button type="button" class="btn btn-secondary btn-sm" id="refreshHistoryBtn">Muat</button>
+          </div>
+        </div>
+
+        <div id="historyList" class="history-list">
+          <p style="text-align:center; color:var(--text-muted); padding:28px 0;">Memuat riwayat dokumen...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIN Security Modal -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-box">
+      <h3 id="pinModalTitle" style="margin:0 0 6px; font-size:1.1rem; font-weight:800;">Verifikasi PIN Dokter</h3>
+      <p id="pinModalDesc" style="margin:0 0 16px; font-size:0.86rem; color:var(--text-muted);">Masukkan PIN Dokter untuk menyimpan perubahan secara aman.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="pinInput">PIN Dokter Saat Ini</label>
+          <input id="pinInput" type="password" inputmode="numeric" class="input" placeholder="Masukkan PIN (default: 123456)" autocomplete="off" />
+        </div>
+        <div class="field" id="newPinWrap" style="display:none;">
+          <label for="newPinInput">PIN Dokter Baru (4–12 karakter)</label>
+          <input id="newPinInput" type="password" class="input" placeholder="Masukkan PIN baru" autocomplete="off" />
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:4px;">
+          <button type="button" class="btn btn-secondary" id="pinCancelBtn">Batal</button>
+          <button type="button" class="btn btn-primary" id="pinConfirmBtn">Konfirmasi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/qrcode.min.js"></script>
+  <script src="/js/stamp.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
